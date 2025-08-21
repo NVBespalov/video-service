@@ -1,15 +1,14 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import {Observable, Subject, combineLatest, of} from 'rxjs';
-import { debounceTime, distinctUntilChanged, map, startWith, switchMap } from 'rxjs/operators';
-import { MoviesService } from '../../services/movies.service';
-import { Movie } from '../../models/movie.model';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {combineLatest, Observable, of, Subject} from 'rxjs';
+import {debounceTime, distinctUntilChanged, map, startWith, switchMap} from 'rxjs/operators';
+import {MoviesService} from '../../services/movies.service';
+import {Movie} from '../../models/movie.model';
 
 @Component({
   selector: 'app-movies-list',
   templateUrl: './movies-list.component.html',
   styleUrls: ['./movies-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MoviesListComponent implements OnInit, OnDestroy {
   movies$!: Observable<Movie[]>;
