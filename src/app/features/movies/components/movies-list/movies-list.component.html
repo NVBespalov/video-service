@@ -1,0 +1,27 @@
+<div class="toolbar">
+  <input
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Поиск фильмов (минимум 3 символа)"
+  />
+  <button type="button" (click)="setAllOnline()">Все — онлайн</button>
+</div>
+
+<form class="add-form" [formGroup]="addForm" (ngSubmit)="add()">
+  <input placeholder="Название нового фильма" formControlName="name" />
+  <button type="submit" [disabled]="addForm.invalid">Добавить</button>
+</form>
+
+<div class="list" *ngIf="movies$ | async as movies">
+  <ng-container *ngIf="movies.length; else empty">
+    <app-movie
+      *ngFor="let movie of movies; trackBy: trackById"
+      [movie]="movie"
+      (toggleOnline)="toggleOnline($event)"
+      (delete)="delete($event)"
+    ></app-movie>
+  </ng-container>
+  <ng-template #empty>
+    <div class="empty">Ничего не найдено</div>
+  </ng-template>
+</div>
